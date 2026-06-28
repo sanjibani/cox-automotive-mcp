@@ -6,6 +6,7 @@ just message text. The base class is never raised directly.
 
 Add or rename subclasses to match the upstream API's failure modes.
 """
+
 from __future__ import annotations
 
 from typing import Any

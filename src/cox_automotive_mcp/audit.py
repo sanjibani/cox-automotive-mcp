@@ -33,6 +33,7 @@ The audit sink defaults to stderr. Override via env var::
 This module is intentionally dependency-free (stdlib only) so it works in
 every MCP without adding to pyproject.toml dependencies.
 """
+
 from __future__ import annotations
 
 import contextlib
@@ -144,11 +145,7 @@ class _AuditRecord:
 
 
 def _utc_now_iso() -> str:
-    return (
-        datetime.now(timezone.utc)
-        .isoformat(timespec="milliseconds")
-        .replace("+00:00", "Z")
-    )
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
 @contextmanager
